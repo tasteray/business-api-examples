@@ -1,0 +1,16 @@
+{%- comment -%}
+  TasteRay ForMe — "Is this for me?" Shopify product-page verdict widget.
+  1. Add once to layout/theme.liquid before </body>:
+       <script src="https://forme.tasteray.com/widget.js" defer></script>
+  2. Paste this block into sections/main-product.liquid below your Add to Cart form.
+  Free up to 1,000 verdict checks per domain per month; no API key required.
+{%- endcomment -%}
+
+<div
+  data-tasteray-feature="for-me"
+  data-tasteray-title="{{ product.title | escape }}"
+  data-tasteray-medium="product"
+  data-tasteray-description="{{ product.description | strip_html | truncate: 500 | escape }}"
+  data-tasteray-url="{{ shop.url }}{{ product.url }}"
+  data-tasteray-lang="{{ request.locale.iso_code | slice: 0, 2 }}"
+></div>
