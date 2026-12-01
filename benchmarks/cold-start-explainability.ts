@@ -1,5 +1,5 @@
 /**
- * Cold-Start Explainable-Ranking Benchmark for TasteRay Business Recommendation API.
+ * Cold-Start Explainable-Ranking Benchmark for TasteRay Business - Recommendation API.
  *
  * Runs 3 zero-history catalog scenarios + 1 single-item explain scenario against the live API
  * (uses authenticated /v1/* when TASTERAY_API_KEY is set, otherwise keyless /v1/demo/*) and measures:

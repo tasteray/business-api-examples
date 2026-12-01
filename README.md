@@ -1,8 +1,8 @@
-# TasteRay Business Recommendation API — Examples & Cold-Start Benchmark
+# TasteRay Business - Recommendation API — Examples & Cold-Start Benchmark
 
 Runnable starter recipes in **TypeScript**, **Python**, **cURL**, **Shopify Liquid**, **WooCommerce PHP**, and **React** for:
 
-- **TasteRay Business Recommendation API** ([api.tasteray.com](https://api.tasteray.com)) — stateless, cold-start catalog ranking and written fit explanations across any vertical.
+- **TasteRay Business - Recommendation API** ([api.tasteray.com](https://api.tasteray.com)) — stateless, cold-start catalog ranking and written fit explanations across any vertical.
 - **TasteRay ForMe Widget** ([forme.tasteray.com](https://forme.tasteray.com)) — `"Is this for me?"` conversational product-page verdict widget (`~16 KB` gzipped, free up to 1,000 checks/domain/month).
 - **Official Business MCP Server** ([github.com/tasteray/business-mcp](https://github.com/tasteray/business-mcp) / `@tasteray/business-mcp`).
 

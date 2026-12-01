@@ -1,4 +1,4 @@
-"""TasteRay Business Recommendation API — zero-dependency Python recommend example.
+"""TasteRay Business - Recommendation API — zero-dependency Python recommend example.
 
 Run without a key (uses keyless /v1/demo/recommend):
     python3 examples/python/recommend_catalog.py

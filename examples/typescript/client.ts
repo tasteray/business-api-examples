@@ -1,5 +1,5 @@
 /**
- * TasteRay Business Recommendation API — Shared lightweight client helper.
+ * TasteRay Business - Recommendation API — Shared lightweight client helper.
  * Uses authenticated /v1/* when TASTERAY_API_KEY is set, otherwise keyless /v1/demo/*.
  */
 export const API_BASE_URL = (process.env.TASTERAY_API_BASE_URL ?? 'https://api.tasteray.com').replace(/\/+$/, '');

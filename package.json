@@ -2,7 +2,7 @@
   "name": "tasteray-business-api-examples",
   "version": "0.1.0",
   "private": true,
-  "description": "Runnable TypeScript, Python, cURL, and ForMe widget examples plus a live cold-start explainable-ranking benchmark for TasteRay Business Recommendation API.",
+  "description": "Runnable TypeScript, Python, cURL, and ForMe widget examples plus a live cold-start explainable-ranking benchmark for TasteRay Business - Recommendation API.",
   "license": "MIT",
   "type": "module",
   "scripts": {

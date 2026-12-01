@@ -1,4 +1,4 @@
-"""TasteRay Business Recommendation API — zero-dependency Python explain example."""
+"""TasteRay Business - Recommendation API — zero-dependency Python explain example."""
 
 from __future__ import annotations
 
