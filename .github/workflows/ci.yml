@@ -13,4 +13,4 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run verify
-      - run: python3 -m py_compile examples/python/recommend_catalog.py examples/python/explain_item.py
+      - run: python3 -m py_compile examples/python/*.py

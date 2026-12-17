@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Authenticated catalog ranking example.
-# Get a free API key (1,000 requests/month) at https://api.tasteray.com/generate-key
+# Get a free API key — 1,000 credits/month (500 synced SKUs) — at https://api.tasteray.com/generate-key
 : "${TASTERAY_API_KEY:?Set TASTERAY_API_KEY=reco_live_... first}"
 
 curl -sS -X POST https://api.tasteray.com/v1/recommend \
