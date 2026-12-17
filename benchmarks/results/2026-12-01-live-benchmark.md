@@ -1,4 +1,6 @@
-# Cold-Start Explainable-Ranking Benchmark — Live Run
+> **Historical archive:** This run predates **`Ray Instant`** (`POST /v1/choose`, `150–300 ms`), **Catalog Grounding** (`/v1/catalogs/*`), and the upgraded **`Ray Fast`** tier (`1.2–3.5 s`). See the current live measurements in [2026-12-18-live-benchmark.md](./2026-12-18-live-benchmark.md).
+
+# Cold-Start Explainable-Ranking Benchmark — Live Run (Historical: 2026-12-01)
 
 - **Run timestamp (UTC):** 2026-12-01T17:07:32.496Z
 - **API host:** `https://api.tasteray.com`
