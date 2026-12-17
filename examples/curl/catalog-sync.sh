@@ -8,19 +8,21 @@ set -euo pipefail
 BASE_URL="${TASTERAY_API_BASE_URL:-https://api.tasteray.com}"
 CATALOG_ID="${CATALOG_ID:-store-games-staging}"
 
+REGISTER_BODY=$(jq -n --arg catalog_id "${CATALOG_ID}" '{
+  catalog_id: $catalog_id,
+  name: "My Digital Games Storefront",
+  vertical: "games",
+  feed_format: "auto"
+}')
+
 echo "1) Register catalog namespace (${CATALOG_ID})..."
-curl -sS -X POST "${BASE_URL%/}/v1/catalogs" \
+curl -sS --fail-with-body -X POST "${BASE_URL%/}/v1/catalogs" \
   -H "Content-Type: application/json" \
   -H "X-API-Key: ${TASTERAY_API_KEY}" \
-  -d "{
-    \"catalog_id\": \"${CATALOG_ID}\",
-    \"name\": \"My Digital Games Storefront\",
-    \"vertical\": \"games\",
-    \"feed_format\": \"auto\"
-  }" | jq .
+  -d "${REGISTER_BODY}" | jq .
 
 echo "2) Upsert SKUs (up to 1,000 SKUs/batch, 0 inference credits)..."
-curl -sS -X POST "${BASE_URL%/}/v1/catalogs/${CATALOG_ID}/items" \
+curl -sS --fail-with-body -X POST "${BASE_URL%/}/v1/catalogs/${CATALOG_ID}/items" \
   -H "Content-Type: application/json" \
   -H "X-API-Key: ${TASTERAY_API_KEY}" \
   -d '{
@@ -52,16 +54,18 @@ curl -sS -X POST "${BASE_URL%/}/v1/catalogs/${CATALOG_ID}/items" \
     ]
   }' | jq .
 
+CHOOSE_BODY=$(jq -n --arg catalog_id "${CATALOG_ID}" '{
+  vertical: "games",
+  catalog_id: $catalog_id,
+  context: {
+    profile: "Weekday Steam Deck player who loves crisp 30-minute roguelites under $20.",
+    constraints: { max_price: 20, platform: "Steam", region: "GLOBAL" }
+  },
+  options: { count: 5, recall_limit: 25, grounding: "catalog", explain_top: 2 }
+}')
+
 echo "3) Run combined 3-stage pipeline (Catalog Recall -> Ray Instant -> Ray Fast explain_top: 2)..."
-curl -sS -X POST "${BASE_URL%/}/v1/choose" \
+curl -sS --fail-with-body -X POST "${BASE_URL%/}/v1/choose" \
   -H "Content-Type: application/json" \
   -H "X-API-Key: ${TASTERAY_API_KEY}" \
-  -d "{
-    \"vertical\": \"games\",
-    \"catalog_id\": \"${CATALOG_ID}\",
-    \"context\": {
-      \"profile\": \"Weekday Steam Deck player who loves crisp 30-minute roguelites under \$20.\",
-      \"constraints\": { \"max_price\": 20, \"platform\": \"Steam\", \"region\": \"GLOBAL\" }
-    },
-    \"options\": { \"count\": 5, \"recall_limit\": 25, \"grounding\": \"catalog\", \"explain_top\": 2 }
-  }" | jq .
+  -d "${CHOOSE_BODY}" | jq .

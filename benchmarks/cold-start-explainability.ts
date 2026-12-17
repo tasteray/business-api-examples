@@ -318,7 +318,8 @@ export function evaluateChooseResponse(
   const topPickConstraintPassed =
     top !== undefined &&
     !disqualifiedSet.has(top.item.id) &&
-    top.is_good_pick === 1;
+    top.is_good_pick === 1 &&
+    top.issues?.flags?.constraint_conflict !== 1;
 
   const structuredOutputPassed =
     results.length > 0 &&

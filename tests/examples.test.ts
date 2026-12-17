@@ -222,6 +222,58 @@ describe('Ray Instant /v1/choose benchmark evaluator & examples', () => {
     expect(result.totalCatalogItems).toBe(30);
   });
 
+  test('fails topPickConstraintPassed when winner has active constraint_conflict even if disqualifiedTopIds is empty', () => {
+    const scenario = CHOOSE_BENCHMARK_SCENARIOS[1]!;
+    const conflictWinner: ChooseResponse = {
+      results: [
+        {
+          rank: 1,
+          item: {
+            id: 'game-over-budget',
+            name: 'Over-Budget Deluxe Edition',
+            vertical: 'games',
+          },
+          match_percent: 80,
+          confidence_percent: 85,
+          is_good_pick: 1,
+          good_pick_probability: 0.8,
+          will_delight: 0,
+          delight_probability: 0.4,
+          satisfaction_tier: 'solid',
+          issues: {
+            active: ['too_expensive', 'constraint_conflict'],
+            flags: { ...ZERO_FLAGS, too_expensive: 1, constraint_conflict: 1 },
+            probabilities: { ...ZERO_PROBS, too_expensive: 0.9, constraint_conflict: 0.92 },
+          },
+          custom_checks: {
+            good_for_gift: { value: 1, probability: 0.85, confidence_percent: 85 },
+          },
+        },
+      ],
+      summary: {
+        evaluated_count: 10,
+        returned_count: 1,
+        good_picks_count: 1,
+        delight_picks_count: 0,
+      },
+      meta: {
+        request_id: 'req_choose_cat_conflict',
+        catalog_grounding: {
+          catalog_id: 'demo-games-catalog',
+          total_catalog_items: 30,
+          recalled_candidates: 10,
+          recall_time_ms: 2,
+          recall_mode: 'demo_builtin',
+          live_check_used: false,
+        },
+      },
+    };
+
+    const result = evaluateChooseResponse(scenario, conflictWinner);
+    expect(result.catalogFidelityPassed).toBe(true);
+    expect(result.topPickConstraintPassed).toBe(false);
+  });
+
   test('choose-instant and catalog-grounding builders produce valid request shapes', () => {
     const instantReq = buildChooseInstantRequest();
     expect(instantReq.items?.length).toBe(4);
