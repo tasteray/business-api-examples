@@ -7,14 +7,15 @@
   "type": "module",
   "scripts": {
     "check": "tsc --noEmit",
-    "lint": "oxlint examples benchmarks tests",
+    "lint": "bun lint examples benchmarks tests",
     "test": "bun test",
     "benchmark": "bun run benchmarks/cold-start-explainability.ts",
-    "verify": "bun run lint && bun run check && bun run test"
+    "verify": "bun run lint && bun run check && bun run test",
+    "lint:fix": "bun lint --no-script --fix examples benchmarks tests"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.0",
-    "oxlint": "^1.35.0",
+    "@types/bun": "1.5.0",
     "typescript": "^5.9.2"
-  }
+  },
+  "packageManager": "bun@1.5.0"
 }
