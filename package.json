@@ -11,7 +11,7 @@
     "test": "bun test",
     "benchmark": "bun run benchmarks/cold-start-explainability.ts",
     "verify": "bun run lint && bun run check && bun run test",
-    "lint:fix": "bun lint --fix examples benchmarks tests"
+    "lint:fix": "bun lint --no-script --fix examples benchmarks tests"
   },
   "devDependencies": {
     "@types/bun": "1.5.0",
